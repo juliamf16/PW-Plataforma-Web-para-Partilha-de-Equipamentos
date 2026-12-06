@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('record', function (Blueprint $table) {
-            $table->id('id');
-            $table->foreignId('reservation_id')->constrained('reservation');
-            $table->enum('type',['Reserved','In use','Returned'])->default('Reserved');
+        Schema::create('reservations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->date('reservation_date');
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->date('return_date');
             $table->timestamps();
         });
     }
@@ -24,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('historico');
+        Schema::dropIfExists('reservations');
     }
 };
