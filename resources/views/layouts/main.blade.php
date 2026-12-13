@@ -18,7 +18,7 @@
             <a href="/equipments">Equipamentos</a>
             <a href="/how-it-works">Como funciona</a>
             <a href="/reservation">Reservas</a>
-            <a href="/dashboard">Dashboard</a>
+            <a href="/dashboard-general">Dashboard</a>
             <a href="/contacts">Contatos</a>
             <a href="/login">Entrar</a>
             <a href="/register" class="btn btn-primary btn-small">Registar</a>

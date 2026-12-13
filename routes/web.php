@@ -19,6 +19,10 @@ Route::get('/reservations', function () {
     return view('reservations');
 });
 
+Route::get('/dashboard-general', function () {
+    return view('dashboard-general');
+});
+
 Route::get('/contacts', function () {
     return view('contacts');
 });
@@ -28,7 +32,11 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard-personal', function () {
+        return view('dashboard-personal');
+    })->name('dashboard-personal');
+
+    Route::get('/dashboard-tecnic', function () {
+        return view('dashboard-tecnic');
+    })->name('dashboard-tecnic');
 });

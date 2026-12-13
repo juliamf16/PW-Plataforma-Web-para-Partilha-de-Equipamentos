@@ -17,6 +17,26 @@
     --radius: 8px;
 }
 
+/* Logotipo no cabeçalho */
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img,
+.brand svg {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: none;
+}
+
+/* Evita que "Como funciona" quebre em duas linhas */
+.main-nav a {
+    white-space: nowrap;
+}
+
 /* ===== Base ===== */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -429,6 +449,63 @@ a { color: inherit; text-decoration: none; }
 }
 .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); }
 
+/* ===== Detalhe do equipamento ===== */
+.back-link-top { margin: 0 0 1.5rem; }
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.detail-visual {
+    min-height: 320px;
+    border-radius: var(--radius);
+}
+
+.bg-outro { background: #dbeafe; }
+
+.badge-tipo { background: #dbeafe; color: var(--blue-dark); }
+
+.detail-info .page-title { margin-bottom: 0.75rem; }
+
+.detail-price {
+    margin-bottom: 1rem;
+    color: var(--blue);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.detail-price span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.detail-description {
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.reserve-box h2 { font-size: 1.05rem; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-error {
+    margin-top: 0.3rem;
+    color: #b91c1c;
+    font-size: 0.8rem;
+}
+
+.reserve-login { margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem; }
+
 /* ===== Responsivo ===== */
 @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
@@ -436,6 +513,9 @@ a { color: inherit; text-decoration: none; }
     .main-nav { flex-wrap: wrap; gap: 1rem; }
     .search { flex-direction: column; }
     .contact-layout { grid-template-columns: 1fr; }
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-visual { min-height: 200px; }
+    .form-row { grid-template-columns: 1fr; }
     .hero { padding-top: 2.5rem; }
     .footer-bottom { grid-template-columns: 1fr; }
     .footer-copy, .footer-course { grid-column: 1; grid-row: auto; text-align: left; }
@@ -443,24 +523,4 @@ a { color: inherit; text-decoration: none; }
 
 @media (min-width: 761px) and (max-width: 960px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* Logotipo no cabeçalho */
-.brand {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.brand img,
-.brand svg {
-    display: block;
-    height: 40px;
-    width: auto;
-    max-width: none;
-}
-
-/* Evita que "Como funciona" quebre em duas linhas */
-.main-nav a {
-    white-space: nowrap;
 }
