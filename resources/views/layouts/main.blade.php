@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Partilha de Equipamentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        < href="/" class="brand"><img src="/img/lendly-logo4-com-nome.png" alt="Lendly">></a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <a href="/equipments">Equipamentos</a>
+            <a href="/how-it-works">Como funciona</a>
+            <a href="/reservation">Reservas</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/contacts">Contatos</a>
+            <a href="/login">Entrar</a>
+            <a href="/register" class="btn btn-primary btn-small">Registar</a>
+        </nav>
+    </div>
+</header>
+
+
+<main>
+    @if(session('msg'))
+        <div class="msg-sucesso">
+            <p class = "msg">{{session('msg')}}</p>
+        </div>
+    @endif
+    @yield('content')
+</main>
+
+<footer class="site-footer">
+    <div class="container grid footer-grid">
+        <div>
+            <p class="footer-brand">Lendy</p>
+            <p class="footer-text">Reserva de equipamentos eletrónicos para utilização temporária.</p>
+        </div>
+        <div>
+            <h4 class="footer-title footer-title-yellow">Navegação</h4>
+            <ul>
+                <li><a href="/equipamentos">Equipamentos</a></li>
+                <li><a href="/login">Entrar</a></li>
+                <li><a href="/register">Registar</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-title footer-title-pink">Contactos</h4>
+            <ul>
+                <li>lendly2026@gmail.com</li>
+                <li>966 123 456</li>
+                <li>Rua Mãe de Deus, Ribeira Grande</li>
+            </ul>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p class="footer-copy">&copy; {{ date('Y') }} Lendly. Todos os direitos reservados.</p>
+        <p class="footer-course">Programação Web 2026/2027 · Grupo 5</p>
+    </div>
+</footer>
+
+</body>
+</html>
