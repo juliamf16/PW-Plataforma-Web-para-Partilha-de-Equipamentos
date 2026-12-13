@@ -6,6 +6,19 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/equipments', function () {
+    return view('equipments');
+});
+
+
+Route::get('/how-it-works', function () {
+    return view('how-it-works');
+});
+
+Route::get('/reservations', function () {
+    return view('reservations');
+});
+
 Route::get('/contacts', function () {
     return view('contacts');
 });

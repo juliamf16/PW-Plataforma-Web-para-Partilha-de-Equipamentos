@@ -324,6 +324,111 @@ a { color: inherit; text-decoration: none; }
 
 .back-link:hover { text-decoration: underline; }
 
+/* ===== Como funciona ===== */
+.page-intro {
+    max-width: 55ch;
+    margin: -0.75rem 0 2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.how-steps {
+    position: relative;
+    max-width: 760px;
+    margin: 0 0 3rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* linha vertical que liga os passos */
+.how-steps::before {
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    bottom: 1.4rem;
+    left: 1.2rem;
+    width: 2px;
+    background: #bfdbfe;
+}
+
+.how-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.how-step + .how-step { margin-top: 1rem; }
+
+.how-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.how-step:nth-child(2) .how-number { background: var(--yellow); color: var(--ink); }
+.how-step:nth-child(3) .how-number { background: var(--pink); color: var(--ink); }
+.how-step:nth-child(4) .how-number { background: var(--green); color: var(--ink); }
+
+.how-step .panel h2 { margin-bottom: 0.4rem; font-size: 1.05rem; }
+.how-step .panel p  { color: var(--muted); font-size: 0.9rem; }
+
+.how-subtitle { margin-bottom: 0.3rem; font-size: 1.15rem; font-weight: 700; }
+.how-subtext  { margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+.badge {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-reserved { background: #dbeafe; color: var(--blue-dark); }
+.badge-inuse    { background: var(--yellow); color: #713f12; }
+.badge-returned { background: #bbf7d0; color: #166534; }
+
+.grid .panel p { color: var(--muted); font-size: 0.9rem; }
+
+/* Chamada para ação */
+.cta-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 3rem;
+    padding: 1.75rem 2rem;
+    border-radius: var(--radius);
+    background: var(--blue-dark);
+    color: #dbeafe;
+}
+
+.cta-band h2 { margin-bottom: 0.25rem; color: var(--white); font-size: 1.2rem; }
+.cta-band p  { font-size: 0.9rem; }
+
+.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn-light { background: var(--yellow); color: var(--ink); }
+.btn-light:hover { background: #facc15; }
+
+.btn-outline-light {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+.btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); }
+
 /* ===== Responsivo ===== */
 @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
@@ -338,4 +443,24 @@ a { color: inherit; text-decoration: none; }
 
 @media (min-width: 761px) and (max-width: 960px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Logotipo no cabeçalho */
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img,
+.brand svg {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: none;
+}
+
+/* Evita que "Como funciona" quebre em duas linhas */
+.main-nav a {
+    white-space: nowrap;
 }

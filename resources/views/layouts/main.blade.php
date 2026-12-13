@@ -13,7 +13,7 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        < href="/" class="brand"><img src="/img/lendly-logo4-com-nome.png" alt="Lendly">></a>
+        <a href="/" class="brand"><img src="/img/lendly-logo4-com-nome.png" alt="Lendly"></a>
         <nav class="main-nav" aria-label="Navegação principal">
             <a href="/equipments">Equipamentos</a>
             <a href="/how-it-works">Como funciona</a>
@@ -53,9 +53,9 @@
         <div>
             <h4 class="footer-title footer-title-pink">Contactos</h4>
             <ul>
-                <li>lendly2026@gmail.com</li>
-                <li>966 123 456</li>
-                <li>Rua Mãe de Deus, Ribeira Grande</li>
+                <li><a href="mailto:info@lendly.pt">info@lendly.pt</a></li>
+                <li>+351 296 000 000</li>
+                <li>Rua Mãe de Deus, 10, Ponta Delgada</li>
             </ul>
         </div>
     </div>
