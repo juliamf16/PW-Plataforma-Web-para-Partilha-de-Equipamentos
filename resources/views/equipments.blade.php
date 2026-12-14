@@ -37,7 +37,7 @@
                         <div class="card-body">
                             <h3>{{ $equipment->name }}</h3>
                             <p class="card-price">
-                                {{ number_format($equipment->reservartion_price, 2, ',', ' ') }} € por dia
+                                {{ number_format($equipment->reservation_price, 2, ',', ' ') }} € por dia
                             </p>
                             <p class="card-desc">{{ Str::limit($equipment->description, 70) }}</p>
                             <a href="{{ route('equipments.show', $equipment) }}" class="card-link">Ver detalhes</a>

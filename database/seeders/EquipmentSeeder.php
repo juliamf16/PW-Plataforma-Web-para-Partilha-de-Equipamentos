@@ -14,9 +14,9 @@ class EquipmentSeeder extends Seeder
     {
         $equipments = [
             // Sound System
-            ['name' => 'Sistema de som portátil', 'description' => 'Coluna amplificada com Bluetooth e entrada para microfone.', 'type' => 'Sound System', 'reservartion_price' => 25.00],
-            ['name' => 'Microfone sem fios',      'description' => 'Microfone de mão sem fios com recetor e alcance de 50 metros.', 'type' => 'Sound System', 'reservartion_price' => 12.00],
-            ['name' => 'Mesa de mistura',         'description' => 'Mesa de mistura analógica de 8 canais.', 'type' => 'Sound System', 'reservartion_price' => 30.00],
+            ['name' => 'Sistema de som portátil', 'description' => 'Coluna amplificada com Bluetooth e entrada para microfone.', 'type' => 'Sound System', 'reservation_price' => 25.00],
+            ['name' => 'Microfone sem fios',      'description' => 'Microfone de mão sem fios com recetor e alcance de 50 metros.', 'type' => 'Sound System', 'reservation_price' => 12.00],
+            ['name' => 'Mesa de mistura',         'description' => 'Mesa de mistura analógica de 8 canais.', 'type' => 'Sound System', 'reservation_price' => 30.00],
 
             // Video System
             ['name' => 'Projetor Full HD',        'description' => 'Projetor com resolução 1920x1080, HDMI e 3500 lúmens.', 'type' => 'Video System', 'reservation_price' => 35.00],

@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('equipments_reservations', function (Blueprint $table) {
-            $table->primary(foreignId('reservation_id')->constrained('reservations'));
-            $table->primary(foreignId('equipment_id')->constrained('equipments'));
+            $table->foreignId('reservation_id')->constrained('reservations');
+            $table->foreignId('equipment_id')->constrained('equipments');
+            $table->primary(['reservation_id', 'equipment_id']);
         });
     }
 

@@ -16,7 +16,7 @@ class Equipment extends Model
         'name',
         'description',
         'type',
-        'reservartion_price',
+        'reservation_price',
     ];
 
     public function reservations(): BelongsToMany
