@@ -2,61 +2,29 @@
 
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\ReservationController;
-use App\Http\Controllers\UserController;
+use App\Models\Equipment;
 use Illuminate\Support\Facades\Route;
 
+// ---------- Visitante: páginas públicas ----------
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome', ['equipments' => Equipment::latest()->take(3)->get()]);
+})->name('home');
+
+Route::get('/equipments', [EquipmentController::class, 'index'])->name('equipments.index');
+Route::get('/equipments/{equipment}', [EquipmentController::class, 'show'])->name('equipments.show');
+
+Route::view('/how-it-works', 'how-it-works')->name('how-it-works');
+Route::view('/contacts', 'contacts')->name('contacts');
+Route::view('/dashboard-general', 'dashboard-general')->name('dashboard-general');
+
+// ---------- Cliente: middleware auth (visitantes vão para o login) ----------
+Route::middleware('auth')->group(function () {
+    Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
+    Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::view('/dashboard-personal', 'dashboard-personal')->name('dashboard-personal');
 });
 
-Route::get('/how-it-works', function () {
-    return view('how-it-works');
-});
-
-Route::get('/contacts', function () {
-    return view('contacts');
-});
-
-Route::get('/dashboard-general', function () {
-    return view('dashboard-general');
-});
-
-
-//Rotas CRUD
-Route::get('/users', [\App\Http\Controllers\UserController::class, 'index']);
-Route::get('/users/{id}', [\App\Http\Controllers\UserController::class, 'show']);
-Route::post('/users', [\App\Http\Controllers\UserController::class, 'store']);
-Route::put('/users/{id}', [\App\Http\Controllers\UserController::class, 'update']);
-Route::delete('/users/{id}', [\App\Http\Controllers\UserController::class, 'destroy']);
-
-Route::get('/equipments', [EquipmentController::class, 'index']);
-Route::get('/equipments/{id}', [EquipmentController::class, 'show']);
-Route::post('/equipments', [EquipmentController::class, 'store']);
-Route::put('/equipments/{id}', [EquipmentController::class, 'update']);
-Route::delete('/equipments/{id}', [EquipmentController::class, 'destroy']);
-
-Route::get('/reservations', [ReservationController::class, 'index']);
-Route::get('/reservations/{id}', [ReservationController::class, 'show']);
-Route::post('/reservations', [ReservationController::class, 'store']);
-Route::put('/reservations/{id}', [ReservationController::class, 'update']);
-Route::delete('/reservations/{id}', [ReservationController::class, 'destroy']);
-
-Route::get('/records', [\App\Http\Controllers\RecordController::class, 'index']);
-Route::get('/records/{id}', [\App\Http\Controllers\RecordController::class, 'show']);
-Route::post('/records', [\App\Http\Controllers\RecordController::class, 'store']);
-Route::put('/records/{id}', [\App\Http\Controllers\RecordController::class, 'update']);
-Route::delete('/records/{id}', [\App\Http\Controllers\RecordController::class, 'destroy']);
-
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
-    Route::get('/dashboard-personal', function () {
-        return view('dashboard-personal');
-    })->name('dashboard-personal');
-
-    Route::get('/dashboard-tecnic', function () {
-        return view('dashboard-tecnic');
-    })->name('dashboard-tecnic');
+// ---------- Administrador: auth + Gate manage-platform (403 para os restantes) ----------
+Route::middleware(['auth', 'can:manage-platform'])->group(function () {
+    Route::view('/dashboard-tecnic', 'dashboard-tecnic')->name('dashboard-tecnic');
 });
