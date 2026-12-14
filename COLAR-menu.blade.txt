@@ -1,0 +1,5 @@
+{{-- Em layouts/main.blade.php, no bloco do administrador: --}}
+@can('manage-platform')
+    <a href="{{ route('dashboard-tecnic') }}">Painel técnico</a>
+    <a href="{{ route('admin.equipments.index') }}">Gestão</a>
+@endcan
