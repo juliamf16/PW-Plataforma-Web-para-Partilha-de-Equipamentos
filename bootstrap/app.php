@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 
         // Utilizadores já autenticados que abrem o login/registo vão para os equipamentos
-        $middleware->redirectUsersTo('/equipments');
+        $middleware->redirectUsersTo('/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

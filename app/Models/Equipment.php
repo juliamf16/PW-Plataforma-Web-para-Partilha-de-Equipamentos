@@ -23,4 +23,5 @@ class Equipment extends Model
     {
         return $this->belongsToMany(Reservation::class, 'equipments_reservations', 'equipment_id', 'reservation_id');
     }
+
 }

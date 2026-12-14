@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\RecordController;
 use App\Models\Equipment;
 use Illuminate\Support\Facades\Route;
+
+
 
 // ---------- Visitante: páginas públicas ----------
 Route::get('/', function () {
@@ -22,6 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
     Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
     Route::view('/dashboard-personal', 'dashboard-personal')->name('dashboard-personal');
+    Route::get('/dashboard-personal', fn () => redirect()->route('dashboard-personal'))->name('dashboard');
+    Route::get('/records', [RecordController::class, 'index'])->name('records.index');
+    Route::get('/records/{record}', [RecordController::class, 'show'])->name('records.show');
 });
 
 // ---------- Administrador: auth + Gate manage-platform (403 para os restantes) ----------

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Equipment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class EquipmentController extends Controller
 {
@@ -58,6 +59,7 @@ class EquipmentController extends Controller
     // DELETE /api/equipments/{equipment}
     public function destroy(Equipment $equipment)
     {
+        Gate::authorize('manage-events');
         if ($equipment->reservations()->exists()) {
             return response()->json(['message' => 'Não é possível apagar um equipamento que já tem reservas.'], 409);
         }

@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Api\RecordController;
 use App\Http\Controllers\Api\ReservationController;
-use App\Http\Controllers\EquipmentController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\Api\EquipmentController;
+use App\Http\Controllers\Api\UserController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
