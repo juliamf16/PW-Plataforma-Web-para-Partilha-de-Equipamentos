@@ -32,7 +32,7 @@ class Reservation extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function equipments(): BelongsToMany
@@ -42,6 +42,6 @@ class Reservation extends Model
 
     public function records(): HasMany
     {
-        return $this->hasMany(Record::class);
+        return $this->hasMany(Record::class, 'reservation_id');
     }
 }

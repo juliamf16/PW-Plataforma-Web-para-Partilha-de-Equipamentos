@@ -18,6 +18,11 @@
             </div>
 
             <div class="mt-4">
+                <x-label for="age" value="Age" />
+                <x-input id="age" class="block mt-1 w-full" type="number" name="age" :value="old('age')" min="1" max="120" required autocomplete="off" />
+            </div>
+
+            <div class="mt-4">
                 <x-label for="email" value="{{ __('Email') }}" />
                 <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             </div>

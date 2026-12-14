@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Administrador',
             'email' => 'admin@lendly.pt',
-            'password' => Hash::make('password'),
+            'password' => '12345678', // apenas para conseguirmos testar a aplicação
             'age' => 30,
             'type' => 'Admin',
         ]);
@@ -29,7 +29,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Cliente Teste',
             'email' => 'cliente@lendly.pt',
-            'password' => Hash::make('password'),
+            'password' => '12345678', // apenas para conseguirmos testar a aplicação
             'age' => 25,
             'type' => 'Client',
         ]);

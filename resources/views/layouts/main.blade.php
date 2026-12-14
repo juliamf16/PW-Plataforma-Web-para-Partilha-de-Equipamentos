@@ -17,11 +17,27 @@
         <nav class="main-nav" aria-label="Navegação principal">
             <a href="/equipments">Equipamentos</a>
             <a href="/how-it-works">Como funciona</a>
-            <a href="/reservation">Reservas</a>
-            <a href="/dashboard-general">Dashboard</a>
+            @guest
+                <a href="/dashboard-general">Dashboard</a>
+            @endguest
+            @auth
+                <a href="/reservation">Reservas</a>
+                <a href="/dashboard-personal">Dashboard</a>
+            @endauth
+            @auth
+                <a href="/dashboard-tecnic">Dashboard</a>
+            @endauth
             <a href="/contacts">Contatos</a>
-            <a href="/login">Entrar</a>
-            <a href="/register" class="btn btn-primary btn-small">Registar</a>
+            @guest
+                <a href="/login">Entrar</a>
+                <a href="/register" class="btn btn-primary btn-small">Registar</a>
+            @endguest
+            @auth
+                <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                    @csrf
+                    <button type="submit" class="btn btn-primary btn-small">Sair</button>
+                </form>
+            @endauth
         </nav>
     </div>
 </header>
