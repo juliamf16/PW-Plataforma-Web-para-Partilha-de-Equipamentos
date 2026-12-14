@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
     Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
     Route::view('/dashboard-personal', 'dashboard-personal')->name('dashboard-personal');
-    Route::get('/dashboard-personal', fn () => redirect()->route('dashboard-personal'))->name('dashboard');
+    Route::get('/dashboard-personal', fn () => redirect()->route('dashboard-personal'))->name('dashboard-personal');
     Route::get('/records', [RecordController::class, 'index'])->name('records.index');
     Route::get('/records/{record}', [RecordController::class, 'show'])->name('records.show');
 });

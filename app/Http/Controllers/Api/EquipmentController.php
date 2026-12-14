@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Equipment;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 
 class EquipmentController extends Controller
 {
@@ -22,7 +21,7 @@ class EquipmentController extends Controller
         return response()->json($equipments);
     }
 
-    // POST /api/equipments
+    // POST /api/equipments  (só administrador, via rota)
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -41,7 +40,7 @@ class EquipmentController extends Controller
         return response()->json($equipment);
     }
 
-    // PUT/PATCH /api/equipments/{equipment}
+    // PUT/PATCH /api/equipments/{equipment}  (só administrador, via rota)
     public function update(Request $request, Equipment $equipment)
     {
         $validated = $request->validate([
@@ -56,10 +55,9 @@ class EquipmentController extends Controller
         return response()->json($equipment);
     }
 
-    // DELETE /api/equipments/{equipment}
+    // DELETE /api/equipments/{equipment}  (só administrador, via rota)
     public function destroy(Equipment $equipment)
     {
-        Gate::authorize('manage-events');
         if ($equipment->reservations()->exists()) {
             return response()->json(['message' => 'Não é possível apagar um equipamento que já tem reservas.'], 409);
         }
