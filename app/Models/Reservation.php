@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Reservation extends Model
 {
@@ -40,8 +41,8 @@ class Reservation extends Model
         return $this->belongsToMany(Equipment::class, 'equipments_reservations', 'reservation_id', 'equipment_id');
     }
 
-    public function records(): HasMany
+    public function records(): HasOne
     {
-        return $this->hasMany(Record::class, 'reservation_id');
+        return $this->hasOne(Record::class, 'reservation_id');
     }
 }

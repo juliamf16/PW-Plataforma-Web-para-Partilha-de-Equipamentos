@@ -19,7 +19,7 @@ return new class extends Migration
                 'Sound System',
                 'Video System',
                 'Light System'])->default('Other');
-            $table->float('reservartion_price');
+            $table->float('reservation_price');
             $table->timestamps();
         });
     }

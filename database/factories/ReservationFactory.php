@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use phpDocumentor\Reflection\Types\Nullable;
 
 /**
  * @extends Factory<Reservation>
@@ -25,7 +26,7 @@ class ReservationFactory extends Factory
             'reservation_date' => now()->toDateString(),
             'start_date' => $start->toDateString(),
             'end_date' => $start->copy()->addDays(fake()->numberBetween(1, 7))->toDateString(),
-            'return_date' => null,
+            'return_date' => nullable(),
         ];
     }
 
