@@ -41,7 +41,7 @@ class Reservation extends Model
         return $this->belongsToMany(Equipment::class, 'equipments_reservations', 'reservation_id', 'equipment_id');
     }
 
-    public function records(): HasOne
+    public function record(): HasOne
     {
         return $this->hasOne(Record::class, 'reservation_id');
     }
