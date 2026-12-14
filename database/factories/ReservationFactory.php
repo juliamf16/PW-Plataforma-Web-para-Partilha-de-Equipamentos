@@ -26,7 +26,7 @@ class ReservationFactory extends Factory
             'reservation_date' => now()->toDateString(),
             'start_date' => $start->toDateString(),
             'end_date' => $start->copy()->addDays(fake()->numberBetween(1, 7))->toDateString(),
-            'return_date' => nullable(),
+            'return_date' => null,
         ];
     }
 
