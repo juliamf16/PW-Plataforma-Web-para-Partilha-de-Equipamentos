@@ -16,9 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Visitantes que tentam aceder a uma rota protegida vão para o login
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 
-        // Utilizadores já autenticados que abrem o login/registo vão para os equipamentos
+        // Utilizadores já autenticados que abrem o login/registo vão para a página inicial
         $middleware->redirectUsersTo('/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // A API responde sempre em JSON (401, 403, 422...), mesmo sem o header Accept
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson()
+        );
     })->create();

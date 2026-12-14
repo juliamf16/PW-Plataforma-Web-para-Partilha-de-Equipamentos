@@ -74,7 +74,7 @@
                     <p>Veja o que está disponível ou crie a sua conta.</p>
                 </div>
                 <div class="cta-actions">
-                    <a href="/equipamentos" class="btn btn-light">Ver equipamentos</a>
+                    <a href="{{ route('equipments.index') }}" class="btn btn-light">Ver equipamentos</a>
                     <a href="/register" class="btn btn-outline-light">Criar conta</a>
                 </div>
             </div>

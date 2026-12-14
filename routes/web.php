@@ -4,6 +4,7 @@ use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RecordController;
+use App\Http\Controllers\Admin;
 use App\Models\Equipment;
 use Illuminate\Support\Facades\Route;
 
@@ -33,4 +34,16 @@ Route::middleware('auth')->group(function () {
 // ---------- Administrador: auth + Gate manage-platform (403 para os restantes) ----------
 Route::middleware(['auth', 'can:manage-platform'])->group(function () {
     Route::get('/dashboard-tecnic', [DashboardController::class, 'technic'])->name('dashboard-tecnic');
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', fn () => redirect()->route('admin.equipments.index'))->name('home');
+
+        Route::resource('equipments', Admin\EquipmentController::class)->except('show');
+        Route::resource('users', Admin\UserController::class)->except('show');
+        Route::resource('reservations', Admin\ReservationController::class)->except('show');
+        Route::resource('records', Admin\RecordController::class)->except('show');
+
+        Route::patch('reservations/{reservation}/return', [Admin\ReservationController::class, 'markReturned'])
+            ->name('reservations.return');
+    });
+
 });

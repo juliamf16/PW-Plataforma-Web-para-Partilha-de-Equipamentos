@@ -1,79 +1,67 @@
 @extends('layouts.main')
 
 @section('content')
-<section class="hero">
-    <div class="container">
-        <h1>Reserve o <span class="highlight">equipamento certo</span> para o seu evento</h1>
-        <p class="hero-text">Sistemas de som, microfones, projetores e iluminação, disponíveis para utilização temporária.</p>
+    <section class="hero">
+        <div class="container">
+            <h1>Reserve o <span class="highlight">equipamento certo</span> para o seu evento</h1>
+            <p class="hero-text">Sistemas de som, microfones, projetores e iluminação, disponíveis para utilização temporária.</p>
 
-        <form class="search" action="/equipamentos" method="GET" role="search">
-            <input type="search" name="q" placeholder="Pesquisar equipamentos…" aria-label="Pesquisar equipamentos">
-            <button type="submit" class="btn btn-primary">Pesquisar</button>
-        </form>
-    </div>
-</section>
-
-
-<section class="section">
-    <div class="container">
-        <h2>Categorias</h2>
-        <div class="grid">
-            <a href="/equipamentos?tipo=som" class="category category-som">Som</a>
-            <a href="/equipamentos?tipo=video" class="category category-video">Vídeo</a>
-            <a href="/equipamentos?tipo=luzes" class="category category-luzes">Luzes</a>
+            <form class="search" action="{{ route('equipments.index') }}" method="GET" role="search">
+                <input type="search" name="q" placeholder="Pesquisar equipamentos…" aria-label="Pesquisar equipamentos">
+                <button type="submit" class="btn btn-primary">Pesquisar</button>
+            </form>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="section">
-    <div class="container">
-        <h2>Equipamentos disponíveis</h2>
-        <div class="grid">
-            <article class="card">
-                <div class="card-image bg-som"></div>
-                <div class="card-body">
-                    <h3>Sistema de som</h3>
-                    <p class="card-price">[PREÇO] por reserva</p>
-                    <a href="/equipamentos/1" class="card-link">Ver detalhes</a>
-                </div>
-            </article>
 
-            <article class="card">
-                <div class="card-image bg-video"></div>
-                <div class="card-body">
-                    <h3>Microfone</h3>
-                    <p class="card-price">[PREÇO] por reserva</p>
-                    <a href="/equipamentos/2" class="card-link">Ver detalhes</a>
-                </div>
-            </article>
+    <section class="section">
+        <div class="container">
+            <h2>Categorias</h2>
+            <div class="grid">
+                <a href="{{ route('equipments.index', ['tipo' => 'Sound System']) }}" class="category category-som">Som</a>
+                <a href="{{ route('equipments.index', ['tipo' => 'Video System']) }}" class="category category-video">Vídeo</a>
+                <a href="{{ route('equipments.index', ['tipo' => 'Light System']) }}" class="category category-luzes">Luzes</a>
+            </div>
+        </div>
+    </section>
 
-            <article class="card">
-                <div class="card-image bg-luzes"></div>
-                <div class="card-body">
-                    <h3>Projetor</h3>
-                    <p class="card-price">[PREÇO] por reserva</p>
-                    <a href="/equipamentos/3" class="card-link">Ver detalhes</a>
-                </div>
-            </article>
+    <section class="section">
+        <div class="container">
+            <h2>Equipamentos disponíveis</h2>
+            <div class="grid">
+                @forelse ($equipments as $equipment)
+                    <article class="card">
+                        <div class="card-image {{ $equipment->visual_class }}"></div>
+                        <div class="card-body">
+                            <h3>{{ $equipment->name }}</h3>
+                            <p class="card-price">
+                                {{ number_format($equipment->reservation_price, 2, ',', ' ') }} € por dia
+                            </p>
+                            <a href="{{ route('equipments.show', $equipment) }}" class="card-link">Ver detalhes</a>
+                        </div>
+                    </article>
+                @empty
+                    <p class="empty-state">Ainda não há equipamentos.</p>
+                @endforelse
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Como funciona -->
-<section class="steps" id="como-funciona">
-    <div class="container grid">
-        <div>
-            <h3 class="step-title step-1">1. Registe-se</h3>
-            <p>Crie a sua conta e inicie sessão.</p>
+    <!-- Como funciona -->
+    <section class="steps" id="como-funciona">
+        <div class="container grid">
+            <div>
+                <h3 class="step-title step-1">1. Registe-se</h3>
+                <p>Crie a sua conta e inicie sessão.</p>
+            </div>
+            <div>
+                <h3 class="step-title step-2">2. Reserve</h3>
+                <p>Escolha um ou mais equipamentos e as datas.</p>
+            </div>
+            <div>
+                <h3 class="step-title step-3">3. Consulte o histórico</h3>
+                <p>Veja as suas reservas e devoluções no seu painel.</p>
+            </div>
         </div>
-        <div>
-            <h3 class="step-title step-2">2. Reserve</h3>
-            <p>Escolha um ou mais equipamentos e as datas.</p>
-        </div>
-        <div>
-            <h3 class="step-title step-3">3. Consulte o histórico</h3>
-            <p>Veja as suas reservas e devoluções no seu painel.</p>
-        </div>
-    </div>
-</section>
+    </section>
 @endsection

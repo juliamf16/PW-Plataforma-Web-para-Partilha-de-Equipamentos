@@ -24,4 +24,14 @@ class Equipment extends Model
         return $this->belongsToMany(Reservation::class, 'equipments_reservations', 'equipment_id', 'reservation_id');
     }
 
+    // Classe CSS do fundo do card, conforme a categoria
+    public function getVisualClassAttribute(): string
+    {
+        return match ($this->type) {
+            'Sound System' => 'bg-som',
+            'Video System' => 'bg-video',
+            'Light System' => 'bg-luzes',
+            default => 'bg-outro',
+        };
+    }
 }

@@ -64,6 +64,6 @@ class ReservationController extends Controller
 
         return redirect()
             ->route('reservations.index')
-            ->with('success', 'Reserva criada com sucesso.');
+            ->with('msg', 'Reserva criada com sucesso.');
     }
 }

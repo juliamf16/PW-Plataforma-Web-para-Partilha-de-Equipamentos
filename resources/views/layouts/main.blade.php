@@ -13,24 +13,29 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        <a href="/" class="brand"><img src="/img/lendly-logo4-com-nome.png" alt="Lendly"></a>
+        <a href="{{ route('home') }}" class="brand"><img src="/img/lendly-logo4-com-nome.png" alt="Lendly"></a>
         <nav class="main-nav" aria-label="Navegação principal">
-            <a href="/equipments">Equipamentos</a>
-            <a href="/how-it-works">Como funciona</a>
-            @guest
-                <a href="/dashboard-general">Dashboard</a>
-            @endguest
+            <a href="{{ route('equipments.index') }}">Equipamentos</a>
+            <a href="{{ route('how-it-works') }}">Como funciona</a>
+
             @auth
-                <a href="/reservation">Reservas</a>
-                <a href="/dashboard-personal">Dashboard</a>
+                <a href="{{ route('reservations.index') }}">Reservas</a>
+                <a href="{{ route('records.index') }}">Registos</a>
+                <a href="{{ route('dashboard-personal') }}">O meu painel</a>
             @endauth
-            @auth
-                <a href="/dashboard-tecnic">Dashboard</a>
-            @endauth
-            <a href="/contacts">Contatos</a>
+
+            {{-- Só o administrador (Gate manage-platform) --}}
+            @can('manage-platform')
+                <a href="{{ route('dashboard-tecnic') }}">Painel técnico</a>
+                <a href="{{ route('admin.equipments.index') }}">Gestão</a>
+            @endcan
+
+
+            <a href="{{ route('contacts') }}">Contatos</a>
+
             @guest
-                <a href="/login">Entrar</a>
-                <a href="/register" class="btn btn-primary btn-small">Registar</a>
+                <a href="{{ route('login') }}">Entrar</a>
+                <a href="{{ route('register') }}" class="btn btn-primary btn-small">Registar</a>
             @endguest
             @auth
                 <form action="{{ route('logout') }}" method="POST" class="logout-form">
@@ -55,15 +60,15 @@
 <footer class="site-footer">
     <div class="container grid footer-grid">
         <div>
-            <p class="footer-brand">Lendy</p>
+            <p class="footer-brand">Lendly</p>
             <p class="footer-text">Reserva de equipamentos eletrónicos para utilização temporária.</p>
         </div>
         <div>
             <h4 class="footer-title footer-title-yellow">Navegação</h4>
             <ul>
-                <li><a href="/equipamentos">Equipamentos</a></li>
-                <li><a href="/login">Entrar</a></li>
-                <li><a href="/register">Registar</a></li>
+                <li><a href="{{ route('equipments.index') }}">Equipamentos</a></li>
+                <li><a href="{{ route('login') }}">Entrar</a></li>
+                <li><a href="{{ route('register') }}">Registar</a></li>
             </ul>
         </div>
         <div>
