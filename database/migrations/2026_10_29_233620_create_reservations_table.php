@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('reservation_date');
             $table->date('start_date');
             $table->date('end_date');
-            $table->date('return_date');
+            $table->date('return_date')->nullable();
             $table->timestamps();
         });
     }

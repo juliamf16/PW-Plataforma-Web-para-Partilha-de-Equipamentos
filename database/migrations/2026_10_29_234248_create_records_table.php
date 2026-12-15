@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('records', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('reservation_id')->constrained('reservations');
-            $table->enum('type',['Reserved','In use','Returned'])->default('Reserved');
+            $table->foreignId('reservation_id')->unique()->constrained('reservations');
+            $table->enum('type', ['Reserved', 'In use', 'Returned'])->default('Reserved');
             $table->timestamps();
         });
     }
