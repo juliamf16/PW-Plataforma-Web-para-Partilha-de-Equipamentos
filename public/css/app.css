@@ -736,3 +736,26 @@ canvas { display: block; max-width: 100%; }
 @media (min-width: 761px) and (max-width: 960px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+nav[role="navigation"] svg {
+    width: 20px;
+    height: 20px;
+}
+
+nav[role="navigation"] svg {
+    width: 20px;
+    height: 20px;
+}
+
+.page-subtitle {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.page > .container > .page-subtitle {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
