@@ -17,11 +17,12 @@
         <nav class="main-nav" aria-label="Navegação principal">
             <a href="{{ route('equipments.index') }}">Equipamentos</a>
             <a href="{{ route('how-it-works') }}">Como funciona</a>
+            <a href="{{ route('dashboard-general') }}">Painel Geral</a>
 
             @auth
+                <a href="{{ route('dashboard-personal') }}">O meu painel</a>
                 <a href="{{ route('reservations.index') }}">Reservas</a>
                 <a href="{{ route('records.index') }}">Registos</a>
-                <a href="{{ route('dashboard-personal') }}">O meu painel</a>
             @endauth
 
             {{-- Só o administrador (Gate manage-platform) --}}
