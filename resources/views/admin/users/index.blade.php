@@ -32,13 +32,17 @@
                                 <td>{{ $user->age ?? '—' }}</td>
                                 <td>{{ $user->type === 'Admin' ? 'Administrador' : 'Cliente' }}</td>
                                 <td class="actions">
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-small btn-outline">Editar</a>
-                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
-                                          onsubmit="return confirm('Apagar este utilizador?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-small btn-danger">Apagar</button>
-                                    </form>
+                                    @if ($user->is(auth()->user()))
+                                        <span>A sua conta</span>
+                                    @else
+                                        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-small btn-outline">Editar</a>
+                                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
+                                              onsubmit="return confirm('Apagar este utilizador?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-small btn-danger">Apagar</button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

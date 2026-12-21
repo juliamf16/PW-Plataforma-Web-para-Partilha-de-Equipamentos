@@ -70,27 +70,27 @@ class DashboardController extends Controller
         $categoria = $request->query('categoria');
         $userId = $request->query('user_id');
 
-        // Barras: reservas por mês (filtro por categoria)
-        $porMes = DB::table('reservations as r')
-            ->join('equipments_reservations as er', 'er.reservation_id', '=', 'r.id')
-            ->join('equipments as e', 'e.id', '=', 'er.equipment_id')
-            ->when($categoria, fn ($q) => $q->where('e.type', $categoria))
-            ->selectRaw("DATE_FORMAT(r.reservation_date, '%Y-%m') as mes, COUNT(DISTINCT r.id) as total")
-            ->groupBy('mes')
-            ->orderBy('mes')
-            ->pluck('total', 'mes');
+        $users = User::orderBy('name')->get(['id', 'name']);
 
-        // Linhas: reservas por utilizador ao longo dos meses (filtro por id)
+        // Os dois filtros aplicam-se aos dois gráficos
         $linhas = Reservation::query()
+            ->when($categoria, fn ($q) => $q->whereHas('equipments', fn ($e) => $e->where('type', $categoria)))
             ->when($userId, fn ($q) => $q->where('user_id', $userId))
             ->selectRaw("user_id, DATE_FORMAT(reservation_date, '%Y-%m') as mes, COUNT(*) as total")
             ->groupBy('user_id', 'mes')
-            ->orderBy('mes')
             ->get();
 
-        $users = User::orderBy('name')->get(['id', 'name']);
-        $meses = $linhas->pluck('mes')->unique()->sort()->values();
+        // Todos os meses com reservas, para o eixo não mudar ao filtrar
+        $meses = Reservation::selectRaw("DATE_FORMAT(reservation_date, '%Y-%m') as mes")
+            ->distinct()
+            ->orderBy('mes')
+            ->pluck('mes');
 
+        // Barras: total por mês
+        $totais = $linhas->groupBy('mes')->map->sum('total');
+        $porMes = $meses->mapWithKeys(fn ($m) => [$m => (int) ($totais[$m] ?? 0)]);
+
+        // Linhas: uma série por utilizador
         $series = $linhas->groupBy('user_id')->map(fn ($rows, $id) => [
             'label' => $users->firstWhere('id', $id)->name ?? "Utilizador $id",
             'data' => $meses->map(fn ($m) => $rows->firstWhere('mes', $m)->total ?? 0)->all(),

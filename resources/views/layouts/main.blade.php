@@ -21,8 +21,11 @@
 
             @auth
                 <a href="{{ route('dashboard-personal') }}">O meu painel</a>
-                <a href="{{ route('reservations.index') }}">Reservas</a>
-                <a href="{{ route('records.index') }}">Registos</a>
+                {{-- Reservas e registos ficam escondidos para o administrador --}}
+                @cannot('manage-platform')
+                    <a href="{{ route('reservations.index') }}">Reservas</a>
+                    <a href="{{ route('records.index') }}">Registos</a>
+                @endcannot
             @endauth
 
             {{-- Só o administrador (Gate manage-platform) --}}
