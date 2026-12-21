@@ -36,9 +36,9 @@ class Reservation extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function equipments(): BelongsToMany
+    public function equipments(): HasMany
     {
-        return $this->belongsToMany(Equipment::class, 'equipments_reservations', 'reservation_id', 'equipment_id');
+        return $this->hasMany(Equipment::class, 'equipments_reservations', 'reservation_id', 'equipment_id');
     }
 
     public function record(): HasOne
